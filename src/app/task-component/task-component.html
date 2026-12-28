@@ -1,0 +1,24 @@
+<div class="task-list">
+  <div class="task-list-header">
+    <h2>Task List</h2>
+    <a class="create-task-button" (click)="createTask()">Create Task</a>
+  </div>
+    <div class="task-list-body">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let task of tasks">
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.description }}</td>
+                    <button (click)="deleteTask(task.id)">Delete</button>
+                    <button (click)="editTask(task.id)">Edit</button>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
